@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/images/17-178727_download-mist-free-png-transparent-image-and-clipart.png" id="1_mist"]
+
+[sub_resource type="StandardMaterial3D" id="Material_cleansing"]
+transparency = 1
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.72043425, 0.72043425, 0.72043425, 0.93333334)
+albedo_texture = ExtResource("1_mist")
+emission_enabled = true
+emission = Color(7.469406, 2.1348615, 0, 1)
+emission_energy_multiplier = 3.53
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Mesh_cleansing"]
+
+[sub_resource type="Gradient" id="Gradient_cleansing"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.37984496, 1)
+colors = PackedColorArray(10.822225, 11.397337, 10.627897, 1, 18.892157, 18.892157, 18.892157, 1)
+
+[node name="CleansingParticles" type="CPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1504302, 1.0647786, -0.0467484)
+material_override = SubResource("Material_cleansing")
+emitting = false
+amount = 20
+lifetime = 1.4
+one_shot = true
+mesh = SubResource("Mesh_cleansing")
+emission_shape = 1
+emission_sphere_radius = 0.7
+gravity = Vector3(0, 0.4, 0)
+tangential_accel_min = -1.0
+scale_amount_min = 0.07
+scale_amount_max = 0.1
+color_ramp = SubResource("Gradient_cleansing")

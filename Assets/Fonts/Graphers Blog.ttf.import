@@ -1,0 +1,36 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://b07t7j7yqpse6"
+path="res://.godot/imported/Graphers Blog.ttf-4a523f97d1ad200e096d9f48166851ec.fontdata"
+
+[deps]
+
+source_file="res://Assets/Fonts/Graphers Blog.ttf"
+dest_files=["res://.godot/imported/Graphers Blog.ttf-4a523f97d1ad200e096d9f48166851ec.fontdata"]
+
+[params]
+
+Rendering=null
+antialiasing=1
+generate_mipmaps=false
+disable_embedded_bitmaps=true
+multichannel_signed_distance_field=false
+msdf_pixel_range=8
+msdf_size=48
+allow_system_fallback=true
+force_autohinter=false
+modulate_color_glyphs=false
+hinting=3
+subpixel_positioning=4
+keep_rounding_remainders=true
+oversampling=0.0
+Fallbacks=null
+fallbacks=[]
+Compress=null
+compress=true
+preload=[]
+language_support={}
+script_support={}
+opentype_features={}

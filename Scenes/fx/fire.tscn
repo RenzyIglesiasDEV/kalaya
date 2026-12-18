@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ji8oaghwferr"]
+
+[ext_resource type="Texture2D" uid="uid://bw3hx14rmbqcg" path="res://Scenes/fx/fumaca-png-9.png" id="1_e2o7c"]
+[ext_resource type="AudioStream" uid="uid://cj5kbnpd77o0s" path="res://Scenes/fx/fire.mp3" id="2_o8ign"]
+[ext_resource type="Script" path="res://Scenes/fx/fire.gd" id="3_fire"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8ign"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_e2o7c")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_5ik01"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.54, 1), 0.0, 0.0, 0, 0, Vector2(0.985, 0), -8.392687, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_esjbx"]
+curve = SubResource("Curve_5ik01")
+
+[sub_resource type="Gradient" id="Gradient_6phbi"]
+offsets = PackedFloat32Array(0, 0.09090909, 1)
+colors = PackedColorArray(8.145452, 8.704964, 0, 1, 1.620243, 0.5773357, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a52fj"]
+gradient = SubResource("Gradient_6phbi")
+
+[sub_resource type="Curve" id="Curve_2p4o7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.36, 0.99374413), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_t7sva"]
+curve = SubResource("Curve_2p4o7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xfk2o"]
+gravity = Vector3(0, 3, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 0.54999775
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_t7sva")
+color = Color(4.3302517, 4.3302517, 4.3302517, 1)
+color_initial_ramp = SubResource("GradientTexture1D_a52fj")
+alpha_curve = SubResource("CurveTexture_esjbx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_1r3po"]
+
+[node name="Fire" type="Node3D" unique_id=743931751]
+script = ExtResource("3_fire")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=734156561]
+emitting = false
+material_override = SubResource("StandardMaterial3D_o8ign")
+process_material = SubResource("ParticleProcessMaterial_xfk2o")
+draw_pass_1 = SubResource("QuadMesh_1r3po")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1995862304]
+light_energy = 0.225
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1371128021]
+stream = ExtResource("2_o8ign")
+volume_db = -13.047
+attenuation_model = 3

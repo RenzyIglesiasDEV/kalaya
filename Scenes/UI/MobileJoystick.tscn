@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bybtuetl5ccvg"]
+
+[sub_resource type="StyleBoxFlat" id="Base"]
+bg_color = Color(0.025, 0.07, 0.12, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.78, 0.9, 0.72)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="Knob"]
+bg_color = Color(0.38, 0.78, 0.92, 0.74)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.96, 1, 0.8)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="MobileJoystick" type="Panel" unique_id=1826385891]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 141.0
+offset_top = -251.0
+offset_right = 261.0
+offset_bottom = -131.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Base")
+
+[node name="Knob" type="Panel" parent="." unique_id=456059347]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 90.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Knob")

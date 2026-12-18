@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/fx/bakunawa_splash.gd" id="1_splash"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/water_splash.mp3" id="2_water_audio"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/dragon_upward.mp3" id="3_dragon_audio"]
+
+[sub_resource type="StandardMaterial3D" id="Material_water"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.78, 0.94, 1, 0.94)
+
+[sub_resource type="SphereMesh" id="Mesh_droplet"]
+radius = 0.085
+height = 0.26
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Gradient" id="Gradient_water"]
+offsets = PackedFloat32Array(0, 0.18, 0.68, 1)
+colors = PackedColorArray(0.85, 0.97, 1, 1, 0.6, 0.86, 1, 0.95, 0.38, 0.72, 0.94, 0.72, 0.3, 0.65, 0.9, 0)
+
+[sub_resource type="Curve" id="Curve_droplet_size"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="BakunawaSplash" type="CPUParticles3D"]
+emitting = false
+amount = 260
+lifetime = 2.6
+one_shot = true
+explosiveness = 0.96
+randomness = 0.25
+lifetime_randomness = 0.3
+local_coords = false
+mesh = SubResource("Mesh_droplet")
+material_override = SubResource("Material_water")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.12
+emission_ring_radius = 3.3
+emission_ring_inner_radius = 0.65
+direction = Vector3(0, 1, 0)
+spread = 58.0
+gravity = Vector3(0, -20, 0)
+initial_velocity_min = 13.0
+initial_velocity_max = 25.0
+damping_min = 0.4
+damping_max = 1.2
+scale_amount_min = 0.55
+scale_amount_max = 2.1
+scale_amount_curve = SubResource("Curve_droplet_size")
+color_ramp = SubResource("Gradient_water")
+particle_flag_align_y = true
+visibility_aabb = AABB(-38, -20, -38, 76, 48, 76)
+ignore_occlusion_culling = true
+script = ExtResource("1_splash")
+
+[node name="WaterSplashAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_water_audio")
+volume_db = -5.0
+
+[node name="DragonUpwardAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_dragon_audio")
+volume_db = -4.0

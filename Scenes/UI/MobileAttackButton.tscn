@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cka4nv6e0bw7"]
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+bg_color = Color(0, 0, 0, 0.40392157)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.4, 0.35, 0.95)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.38110808, 0.049195, 0.018414777, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.68, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="MobileAttackButton" type="Button" unique_id=1373759090]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -177.0
+offset_top = -185.0
+offset_right = -77.0
+offset_bottom = -85.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Normal")
+theme_override_styles/pressed = SubResource("Pressed")
+theme_override_styles/hover = SubResource("Pressed")
+text = "ATTACK"

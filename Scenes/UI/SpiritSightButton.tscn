@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://ddw7yr5s6tuy6"]
+
+[ext_resource type="Script" uid="uid://b756kgqvth4yk" path="res://Scenes/UI/ability_button.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+bg_color = Color(0.045, 0.065, 0.11, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.35, 0.95, 0.75, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 8
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.24, 0.29, 0.4, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 8
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.16, 0.2, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.95, 0.75, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 8
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(0.35, 0.95, 0.75, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="SpiritSightButton" type="Button" unique_id=472077793]
+custom_minimum_size = Vector2(104, 112)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -545.0
+offset_top = -185.0
+offset_right = -441.0
+offset_bottom = -73.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Normal")
+theme_override_styles/pressed = SubResource("Pressed")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/disabled = SubResource("Normal")
+script = ExtResource("1")
+
+[node name="Glyph" type="Label" parent="." unique_id=1132733543]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.35, 0.95, 0.75, 1)
+theme_override_font_sizes/font_size = 36
+text = "◉"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=807755394]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 51.0
+offset_right = 100.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.35, 0.95, 0.75, 1)
+theme_override_font_sizes/font_size = 11
+text = "SPIRIT SIGHT"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="." unique_id=678841100]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 72.0
+offset_right = 100.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 12
+text = "READY"
+horizontal_alignment = 1
+
+[node name="Meter" type="ProgressBar" parent="." unique_id=2097795344]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 96.0
+offset_right = 87.0
+offset_bottom = 101.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("Fill")
+value = 100.0
+show_percentage = false

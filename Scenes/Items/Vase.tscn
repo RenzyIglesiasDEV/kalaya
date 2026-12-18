@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Items/vase.gd" id="1_vase"]
+
+[sub_resource type="StandardMaterial3D" id="Material_clay"]
+albedo_color = Color(0.59, 0.27, 0.14, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_rim"]
+albedo_color = Color(0.85, 0.61, 0.32, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_inside"]
+albedo_color = Color(0.11, 0.055, 0.03, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_body"]
+radius = 0.27
+height = 0.55
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_neck"]
+top_radius = 0.13
+bottom_radius = 0.17
+height = 0.18
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_rim"]
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_mouth"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.008
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_band"]
+top_radius = 0.263
+bottom_radius = 0.263
+height = 0.035
+radial_segments = 12
+
+[sub_resource type="CapsuleShape3D" id="Shape_vase"]
+radius = 0.27
+height = 0.72
+
+[node name="Vase" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_vase")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("Mesh_body")
+material_override = SubResource("Material_clay")
+
+[node name="Band" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.32, 0)
+mesh = SubResource("Mesh_band")
+material_override = SubResource("Material_rim")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.56, 0)
+mesh = SubResource("Mesh_neck")
+material_override = SubResource("Material_clay")
+
+[node name="Rim" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.66, 0)
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Material_rim")
+
+[node name="Mouth" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.692, 0)
+mesh = SubResource("Mesh_mouth")
+material_override = SubResource("Material_inside")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.36, 0)
+shape = SubResource("Shape_vase")

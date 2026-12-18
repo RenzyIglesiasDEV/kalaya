@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/Island/bakunawa_encounter.gd" id="1_encounter"]
+[ext_resource type="PackedScene" path="res://Scenes/Island/FloatingStone.tscn" id="2_stone"]
+[ext_resource type="Script" path="res://Scenes/Island/bakunawa_weakpoint.gd" id="3_throat"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/groundshake.mp3" id="4_rumble"]
+
+[sub_resource type="SphereShape3D" id="Shape_throat"]
+radius = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_throat"]
+radius = 0.55
+height = 1.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Material_throat"]
+shading_mode = 0
+albedo_color = Color(0.35, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.25, 0.8, 1, 1)
+emission_energy_multiplier = 3.0
+
+[node name="BakunawaEncounter" type="Node3D"]
+script = ExtResource("1_encounter")
+
+[node name="FloatingStones" type="Node3D" parent="."]
+
+[node name="Stone1" parent="FloatingStones" instance=ExtResource("2_stone")]
+
+[node name="Stone2" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(0.35, 0.35, -2.9)
+bob_phase = 0.8
+
+[node name="Stone3" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(-0.35, 0.7, -5.8)
+bob_phase = 1.6
+
+[node name="Stone4" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(0.35, 1.05, -8.7)
+bob_phase = 2.4
+
+[node name="Stone5" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(-0.35, 1.4, -11.6)
+bob_phase = 3.2
+
+[node name="Stone6" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(0.35, 1.75, -14.5)
+bob_phase = 4.0
+
+[node name="Stone7" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(-0.35, 2.1, -17.4)
+bob_phase = 4.8
+
+[node name="StrikeStone" parent="FloatingStones" instance=ExtResource("2_stone")]
+position = Vector3(0, 2.35, -20.35)
+scale = Vector3(1.35, 1.35, 1.35)
+bob_phase = 5.6
+
+[node name="ThroatWeakpoint" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_throat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ThroatWeakpoint"]
+shape = SubResource("Shape_throat")
+
+[node name="Glow" type="MeshInstance3D" parent="ThroatWeakpoint"]
+mesh = SubResource("Mesh_throat")
+material_override = SubResource("Material_throat")
+
+[node name="ThroatLight" type="OmniLight3D" parent="ThroatWeakpoint"]
+light_color = Color(0.25, 0.8, 1, 1)
+light_energy = 2.0
+omni_range = 4.5
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+
+[node name="LungeRoar" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+
+[node name="FloatingRoar" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+
+[node name="LungeHit" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+
+[node name="LungeRumble" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_rumble")
+volume_db = -16.0
+
+[node name="CommunitySong" type="AudioStreamPlayer" parent="."]
+volume_db = -11.0
+
+[node name="Victory" type="AudioStreamPlayer" parent="."]
+volume_db = -7.0
+
+[node name="FinalSlash" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
