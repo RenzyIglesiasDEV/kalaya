@@ -1,5 +1,5 @@
 # KALAYA
-### A 3D Mobile Adventure Game
+### A 3D Mobile RPG Game
 
 **KALAYA** is a 3D mobile adventure game developed as an academic capstone project using the Godot Engine. It features island exploration, combat, quests, character abilities, inventory management, and encounters inspired by Filipino mythology and culture.
 
@@ -90,7 +90,7 @@ KALAYA/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Maindevhater/kalaya.git
+git clone git clone https://github.com/RenzyIglesiasDEV/kalaya.git
 ```
 
 ### 2. Open the Project
